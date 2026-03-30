@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shri Banke Bihari Dental Care & Implant Centre — Gurugram</title>
+  <meta name="description" content="Advanced Dental & Implant Care in Gurugram. Premium dental clinic at Old Railway Road, Jacobpura." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <!-- GSAP CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            charcoal: '#1A1A1A',
+            offwhite: '#F9F9F9',
+            gold: '#B8965A',
+            'gold-light': '#D4B27A',
+            slate: '#6B7B8D',
+            'slate-light': '#9AABB8',
+            'warm-gray': '#E8E4DF',
+            'deep-gray': '#2C2C2C',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: {
+            'widest-xl': '0.25em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ─── Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      background-color: #F9F9F9;
+      color: #1A1A1A;
+      font-family: 'Poppins', system-ui, sans-serif;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    /* ─── Custom Scrollbar ─── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #F9F9F9; }
+    ::-webkit-scrollbar-thumb { background: #B8965A; border-radius: 2px; }
+
+    /* ─── Nav ─── */
+    #main-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      width: 100%; padding-right: var(--scrollbar-width, 0px);
+      transition: background 0.5s ease, box-shadow 0.5s ease, padding 0.3s ease;
+      padding: 1.5rem 0;
+      background: rgba(249,249,249,0.96);
+    }
+    #main-nav.scrolled {
+      background: rgba(249,249,249,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(26,26,26,0.08);
+      padding: 1rem 0;
+    }
+    .nav-link {
+      position: relative;
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #1A1A1A;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      white-space: nowrap;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute; bottom: -2px; left: 0; width: 0; height: 1px;
+      background: #B8965A;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover { color: #B8965A; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* ─── Gold Accent Line ─── */
+    .gold-line {
+      display: inline-block;
+      width: 2.5rem; height: 1px;
+      background: #B8965A;
+      vertical-align: middle;
+      margin-right: 0.75rem;
+    }
+
+    /* ─── Anti-Hero ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 65fr 35fr;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    @media (max-width: 768px) {
+      #hero { grid-template-columns: 1fr; grid-template-rows: auto auto; padding-top: 70px;}
+    }
+    .hero-left {
+      background: #1A1A1A;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 5rem 4rem 5rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 1024px) { .hero-left { padding: 5rem 3rem; } }
+    @media (max-width: 768px)  { .hero-left { padding: 8rem 2rem 4rem; } }
+    .hero-left::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(184,150,90,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-right {
+      background: #F0EDE8;
+      display: flex; flex-direction: column;
+      justify-content: space-between;
+      padding: 5rem 3rem 5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    @media (max-width: 768px)  { .hero-right { padding: 3rem 2rem; } }
+
+    /* ─── Giant bg number ─── */
+    .hero-bg-num {
+      position: absolute;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(8rem, 20vw, 18rem);
+      font-weight: 900;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      top: -1rem; right: -2rem;
+      user-select: none; pointer-events: none;
+    }
+
+    /* ─── Headline ─── */
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #F9F9F9;
+      letter-spacing: -0.02em;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: #B8965A;
+    }
+
+    /* ─── CTA Button ─── */
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: #B8965A;
+      color: #F9F9F9;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 1.1rem 2.2rem;
+      text-decoration: none;
+      transition: background 0.3s ease, transform 0.3s ease;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { background: #D4B27A; transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      background: transparent;
+      color: #1A1A1A;
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 1.1rem 2.2rem;
+      text-decoration: none;
+      border: 1px solid #1A1A1A;
+      transition: background 0.3s ease, color 0.3s ease;
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: #1A1A1A; color: #F9F9F9; }
+
+    /* ─── Trust Strip ─── */
+    #trust-strip {
+      background: #1A1A1A;
+      padding: 2rem 0;
+      overflow: hidden;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 1rem;
+      white-space: nowrap;
+    }
+    .trust-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: #B8965A;
+    }
+    .trust-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(249,249,249,0.5);
+      font-weight: 400;
+    }
+    .trust-divider {
+      width: 1px; height: 2.5rem;
+      background: rgba(255,255,255,0.1);
+      flex-shrink: 0;
+    }
+
+    /* ─── Marquee ─── */
+    .marquee-track {
+      display: flex; gap: 3rem;
+      animation: marquee 28s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── Section Label ─── */
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #B8965A;
+      font-weight: 500;
+    }
+
+    /* ─── Services ─── */
+    .service-item {
+      border-top: 1px solid rgba(26,26,26,0.12);
+      padding: 2.5rem 0;
+      display: grid;
+      grid-template-columns: 3rem 1fr auto;
+      align-items: start; gap: 2rem;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+      position: relative;
+    }
+    .service-item:hover { border-color: #B8965A; }
+    .service-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      color: rgba(26,26,26,0.3);
+      padding-top: 0.25rem;
+    }
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      transition: color 0.3s;
+    }
+    .service-item:hover .service-title { color: #B8965A; }
+    .service-body {
+      font-size: 0.85rem;
+      color: rgba(26,26,26,0.6);
+      line-height: 1.7;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+    }
+    .service-item.open .service-body { max-height: 400px; padding-top: 0.75rem; padding-bottom: 1rem; }
+    .service-icon-wrap {
+      width: 2.5rem; height: 2.5rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(26,26,26,0.15);
+      flex-shrink: 0;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .service-item:hover .service-icon-wrap {
+      border-color: #B8965A;
+      background: rgba(184,150,90,0.08);
+    }
+    .service-icon-wrap svg { width: 1rem; height: 1rem; color: #B8965A; }
+    .service-toggle {
+      width: 1.5rem; height: 1.5rem;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 0.4rem;
+    }
+    .service-toggle::before, .service-toggle::after {
+      content: '';
+      position: absolute;
+      background: #1A1A1A;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+    }
+    .service-toggle::before { width: 12px; height: 1px; }
+    .service-toggle::after  { width: 1px; height: 12px; }
+    .service-item.open .service-toggle::after { transform: rotate(90deg); opacity: 0; }
+
+    /* ─── Philosophy ─── */
+    #philosophy { background: #1A1A1A; }
+    .philosophy-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.4;
+      color: #F9F9F9;
+    }
+    .philosophy-quote strong { font-style: normal; font-weight: 700; color: #B8965A; }
+
+    /* ─── Before/After Grid ─── */
+    .ba-card {
+      position: relative;
+      overflow: hidden;
+      background: #E8E4DF;
+      aspect-ratio: 4/3;
+    }
+    .ba-card-inner {
+      width: 100%; height: 100%;
+      display: flex;
+    }
+    .ba-side {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem;
+      padding: 1.5rem;
+    }
+    .ba-side.before { background: #2C2C2C; }
+    .ba-side.after  { background: #1A1A1A; }
+    .ba-label {
+      font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: rgba(249,249,249,0.4); font-weight: 600;
+    }
+    .ba-icon { color: rgba(249,249,249,0.2); }
+    .ba-desc { font-size: 0.75rem; color: rgba(249,249,249,0.5); text-align: center; line-height: 1.5; }
+    .ba-desc-after { color: rgba(184,150,90,0.7); }
+    .ba-divider {
+      width: 1px; background: rgba(184,150,90,0.3); flex-shrink: 0;
+      position: relative;
+    }
+    .ba-divider::after {
+      content: ''; position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 1.5rem; height: 1.5rem;
+      background: #B8965A; border-radius: 50%;
+    }
+    .ba-tag {
+      position: absolute; bottom: 1rem; left: 1rem;
+      background: rgba(26,26,26,0.85);
+      color: rgba(249,249,249,0.7);
+      font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+    }
+
+    /* ─── FAQ ─── */
+    .faq-item {
+      border-top: 1px solid rgba(26,26,26,0.1);
+    }
+    .faq-q {
+      width: 100%;
+      background: none; border: none;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.75rem 0;
+      text-align: left; cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem; font-weight: 500;
+      color: #1A1A1A;
+      transition: color 0.3s;
+    }
+    .faq-q:hover { color: #B8965A; }
+    .faq-q svg { flex-shrink: 0; transition: transform 0.4s ease; color: #B8965A; }
+    .faq-item.open .faq-q svg { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.5s ease, padding 0.3s ease;
+      font-size: 0.875rem; color: rgba(26,26,26,0.6); line-height: 1.8;
+    }
+    .faq-item.open .faq-a { max-height: 12rem; padding-bottom: 1.75rem; }
+
+    /* ─── Map embed area ─── */
+    .map-wrap {
+      background: #E8E4DF;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(249,249,249,0.95) 35%, transparent 65%);
+      z-index: 2; pointer-events: none;
+    }
+    @media (max-width: 768px) {
+      .map-overlay { background: linear-gradient(to bottom, rgba(249,249,249,0.95) 50%, transparent 100%); }
+    }
+    .map-info { position: relative; z-index: 3; }
+
+    /* ─── WhatsApp Float ─── */
+    #wa-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 90;
+      width: 3.25rem; height: 3.25rem;
+      background: #1A1A1A;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, background 0.3s ease;
+      text-decoration: none;
+      color: #F9F9F9;
+    }
+    #wa-float:hover { transform: scale(1.1); background: #25D366; }
+    #wa-float svg { width: 1.4rem; height: 1.4rem; }
+
+    /* ─── Footer ─── */
+    footer { background: #1A1A1A; }
+    .footer-link {
+      font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+      color: rgba(249,249,249,0.35); text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-link:hover { color: #B8965A; }
+
+    /* ─── Reveal animation class ─── */
+    .reveal { opacity: 0; transform: translateY(30px); }
+    .reveal.visible { opacity: 1; transform: translateY(0); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-left { opacity: 0; transform: translateX(-30px); }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-right { opacity: 0; transform: translateX(30px); }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); transition: opacity 0.8s ease, transform 0.8s ease; }
+
+    /* Stagger delay helpers */
+    .delay-100 { transition-delay: 0.1s !important; }
+    .delay-200 { transition-delay: 0.2s !important; }
+    .delay-300 { transition-delay: 0.3s !important; }
+    .delay-400 { transition-delay: 0.4s !important; }
+
+    /* Mobile nav menu */
+    #mobile-menu {
+      position: fixed; inset: 0; background: #1A1A1A; z-index: 200;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 2.5rem;
+      transform: translateX(100%);
+      transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+    }
+    #mobile-menu.open { transform: translateX(0); }
+    .mobile-nav-link {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem; font-weight: 700;
+      color: #F9F9F9; text-decoration: none;
+      letter-spacing: -0.02em;
+      transition: color 0.3s;
+    }
+    .mobile-nav-link:hover { color: #B8965A; }
+
+    /* ─── Stat counter ─── */
+    .stat-block {
+      padding: 2.5rem;
+      border-left: 1px solid rgba(26,26,26,0.1);
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: #1A1A1A;
+      line-height: 1;
+    }
+    .stat-unit { color: #B8965A; }
+    .stat-desc { font-size: 0.75rem; color: rgba(26,26,26,0.5); letter-spacing: 0.08em; margin-top: 0.5rem; }
+
+    /* ─── Pill tag ─── */
+    .pill {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border: 1px solid rgba(184,150,90,0.4);
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #B8965A; font-weight: 500;
+    }
+
+    /* ─── Ultra-wide max ─── */
+    .max-ultra { max-width: 1600px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       NAV
+  ════════════════════════════════════════════ -->
+  <nav id="main-nav" aria-label="Main navigation">
+    <div class="max-ultra px-6 md:px-10 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex flex-col leading-none group" aria-label="Home">
+        <span class="font-serif text-charcoal font-bold" style="font-size:1.05rem; letter-spacing:-0.01em;">Banke Bihari</span>
+        <span class="font-sans text-gold" style="font-size:0.55rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:500;">Dental & Implant Centre</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#philosophy" class="nav-link">Philosophy</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#location" class="nav-link">Location</a>
+        <a href="tel:+917683009014" class="btn-primary" style="padding:0.6rem 1.4rem; font-size:0.65rem;">
+          <i data-lucide="phone" style="width:12px;height:12px;"></i>
+          Call Now
+        </a>
+      </div>
+
+      <!-- Hamburger -->
+      <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2 z-[210] relative" aria-label="Toggle menu">
+        <span class="menu-bar block w-6 h-px bg-charcoal transition-all duration-300"></span>
+        <span class="menu-bar block w-4 h-px bg-charcoal transition-all duration-300 ml-auto"></span>
+        <span class="menu-bar block w-6 h-px bg-charcoal transition-all duration-300"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" aria-hidden="true">
+    <button id="menu-close" class="absolute top-6 right-6 text-offwhite" aria-label="Close menu">
+      <i data-lucide="x" style="width:1.5rem;height:1.5rem;"></i>
+    </button>
+    <a href="#services"    class="mobile-nav-link" onclick="closeMenu()">Services</a>
+    <a href="#philosophy"  class="mobile-nav-link" onclick="closeMenu()">Philosophy</a>
+    <a href="#results"     class="mobile-nav-link" onclick="closeMenu()">Results</a>
+    <a href="#location"    class="mobile-nav-link" onclick="closeMenu()">Location</a>
+    <a href="tel:+917683009014" class="mobile-nav-link" style="color:#B8965A;">+91 76830 09014</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HERO — ANTI-HERO SPLIT
+  ════════════════════════════════════════════ -->
+  <section id="hero" aria-label="Hero">
+
+    <!-- Left: Dark Panel -->
+    <div class="hero-left">
+      <span class="hero-bg-num" aria-hidden="true">D</span>
+
+      <div class="flex flex-col gap-8">
+        <!-- Eyebrow -->
+        <div class="flex items-center gap-3 reveal">
+          <span class="gold-line" aria-hidden="true"></span>
+          <span class="section-label" style="color:rgba(249,249,249,0.5);">Est. in Gurugram</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="hero-headline reveal delay-100">
+          Precision.<br/>
+          <em>Artistry.</em><br/>
+          Dentistry.
+        </h1>
+
+        <!-- Sub -->
+        <p class="reveal delay-200" style="font-size:0.85rem; color:rgba(249,249,249,0.5); line-height:1.8; max-width:28rem; font-weight:300;">
+          Advanced dental implants, smile design, and pain-free care — delivered with the quiet confidence of clinical excellence.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-4 reveal delay-300">
+          <a href="https://wa.me/917683009014?text=I'd%20like%20to%20secure%20a%20consultation" target="_blank" rel="noopener" class="btn-primary">
+            Secure Your Consultation
+            <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+          </a>
+          <a href="tel:+917683009014" class="btn-outline" style="border-color:rgba(255,255,255,0.2);color:rgba(249,249,249,0.7);">
+            +91 76830 09014
+          </a>
+        </div>
+
+        <!-- Location pill -->
+        <div class="flex items-center gap-2 reveal delay-400">
+          <i data-lucide="map-pin" style="width:12px;height:12px;color:#B8965A;"></i>
+          <span style="font-size:0.7rem; color:rgba(249,249,249,0.35); letter-spacing:0.08em;">Old Railway Road, Jacobpura, Gurugram</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Light Panel -->
+    <div class="hero-right">
+      <!-- Top: Brand identity -->
+      <div class="flex flex-col gap-2 reveal">
+        <div class="pill">Premium Dental Practice</div>
+        <p class="font-serif" style="font-size:clamp(1.1rem,2vw,1.4rem); color:#1A1A1A; line-height:1.4; margin-top:1rem; font-weight:400; font-style:italic;">
+          "Where clinical<br/>precision meets<br/>patient comfort."
+        </p>
+      </div>
+
+      <!-- Middle: Visual accent block -->
+      <div class="flex flex-col gap-4 my-6">
+        <div style="width:100%; height:1px; background:rgba(26,26,26,0.1);"></div>
+        <div class="flex items-center justify-between">
+          <div class="flex flex-col">
+            <span class="font-serif font-bold" style="font-size:2.2rem; color:#B8965A; line-height:1;">4.7<span style="font-size:1rem;">★</span></span>
+            <span style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(26,26,26,0.45);">Patient Rating</span>
+          </div>
+          <div style="width:1px; height:3rem; background:rgba(26,26,26,0.1);"></div>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold" style="font-size:2.2rem; color:#1A1A1A; line-height:1;">100<span style="font-size:1rem; color:#B8965A;">+</span></span>
+            <span style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(26,26,26,0.45);">Verified Reviews</span>
+          </div>
+          <div style="width:1px; height:3rem; background:rgba(26,26,26,0.1);"></div>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold" style="font-size:2.2rem; color:#1A1A1A; line-height:1;">10<span style="font-size:1rem; color:#B8965A;">+</span></span>
+            <span style="font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(26,26,26,0.45);">Yrs Experience</span>
+          </div>
+        </div>
+        <div style="width:100%; height:1px; background:rgba(26,26,26,0.1);"></div>
+      </div>
+
+      <!-- Bottom: Certifications notice -->
+      <div class="flex flex-col gap-3 reveal">
+        <div class="flex items-start gap-3">
+          <i data-lucide="shield-check" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;margin-top:2px;"></i>
+          <p style="font-size:0.72rem; color:rgba(26,26,26,0.55); line-height:1.6;">BDS-qualified specialists. Modern sterilisation protocols. Transparent pricing — always.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <i data-lucide="clock" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;margin-top:2px;"></i>
+          <p style="font-size:0.72rem; color:rgba(26,26,26,0.55); line-height:1.6;">Mon – Sat: 10:00 AM – 8:00 PM &nbsp;|&nbsp; Sun: By Appointment</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       TRUST METRIC STRIP (Marquee)
+  ════════════════════════════════════════════ -->
+  <section id="trust-strip" aria-label="Trust metrics">
+    <div style="overflow:hidden;">
+      <div class="marquee-track">
+        <!-- Duplicate for seamless loop -->
+        <div class="trust-item">
+          <span class="trust-num">4.7</span>
+          <span class="trust-label">Google Rating</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <i data-lucide="star" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;"></i>
+          <span class="trust-label" style="color:rgba(249,249,249,0.3);">100+ Verified Reviews</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <span class="trust-num">0</span>
+          <span class="trust-label">Hidden Charges</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <i data-lucide="check-circle" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;"></i>
+          <span class="trust-label" style="color:rgba(249,249,249,0.3);">Pain-Free Guarantee</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <span class="trust-num">10+</span>
+          <span class="trust-label">Years of Excellence</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <i data-lucide="award" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;"></i>
+          <span class="trust-label" style="color:rgba(249,249,249,0.3);">Implant Specialists</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <!-- Duplicate -->
+        <div class="trust-item">
+          <span class="trust-num">4.7</span>
+          <span class="trust-label">Google Rating</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <i data-lucide="star" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;"></i>
+          <span class="trust-label" style="color:rgba(249,249,249,0.3);">100+ Verified Reviews</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <span class="trust-num">0</span>
+          <span class="trust-label">Hidden Charges</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <i data-lucide="check-circle" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;"></i>
+          <span class="trust-label" style="color:rgba(249,249,249,0.3);">Pain-Free Guarantee</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <span class="trust-num">10+</span>
+          <span class="trust-label">Years of Excellence</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+        <div class="trust-item">
+          <i data-lucide="award" style="width:14px;height:14px;color:#B8965A;flex-shrink:0;"></i>
+          <span class="trust-label" style="color:rgba(249,249,249,0.3);">Implant Specialists</span>
+        </div>
+        <div class="trust-divider" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SERVICES GALLERY
+  ════════════════════════════════════════════ -->
+  <section id="services" class="py-24 md:py-36" aria-label="Services">
+    <div class="max-ultra px-6 md:px-10">
+
+      <!-- Header -->
+      <div class="grid md:grid-cols-2 gap-12 mb-20">
+        <div>
+          <div class="flex items-center gap-3 mb-6 reveal">
+            <span class="gold-line" aria-hidden="true"></span>
+            <span class="section-label">Our Services</span>
+          </div>
+          <h2 class="font-serif reveal delay-100" style="font-size:clamp(2rem,4vw,3rem); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">
+            Clinical Excellence.<br/>
+            <span style="color:#B8965A;">Every Procedure.</span>
+          </h2>
+        </div>
+        <div class="flex items-end reveal delay-200">
+          <p style="font-size:0.875rem; color:rgba(26,26,26,0.55); line-height:1.8; max-width:28rem;">
+            From routine hygiene to full-arch implant rehabilitation — each treatment plan is designed around your specific anatomy, aesthetic goals, and comfort.
+          </p>
+        </div>
+      </div>
+
+      <!-- Services List -->
+      <div id="services-list" role="list">
+
+        <div class="service-item" role="listitem" tabindex="0" aria-expanded="false">
+          <span class="service-num">01</span>
+          <div>
+            <h3 class="service-title">Dental Implants</h3>
+            <p class="service-body">Titanium root-form implants with ceramic crowns — permanent, bone-preserving, indistinguishable from natural teeth. Single-tooth to full-arch solutions available.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="service-icon-wrap">
+              <i data-lucide="zap"></i>
+            </div>
+            <div class="service-toggle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="service-item" role="listitem" tabindex="0" aria-expanded="false">
+          <span class="service-num">02</span>
+          <div>
+            <h3 class="service-title">Smile Design</h3>
+            <p class="service-body">Digital smile simulation using composite or porcelain veneers. Reshape, recolour, and realign your smile before a single tooth is touched. Fully reversible previews.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="service-icon-wrap">
+              <i data-lucide="smile"></i>
+            </div>
+            <div class="service-toggle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="service-item" role="listitem" tabindex="0" aria-expanded="false">
+          <span class="service-num">03</span>
+          <div>
+            <h3 class="service-title">Invisible Aligners</h3>
+            <p class="service-body">Clear, removable aligner therapy for mild-to-moderate crowding and spacing issues. Track progress digitally with 3D scans — no traditional moulds.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="service-icon-wrap">
+              <i data-lucide="layers"></i>
+            </div>
+            <div class="service-toggle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="service-item" role="listitem" tabindex="0" aria-expanded="false">
+          <span class="service-num">04</span>
+          <div>
+            <h3 class="service-title">Root Canal Therapy</h3>
+            <p class="service-body">Single-sitting RCT under magnification with rotary files. Pain-free technique with local anaesthesia. Save your natural tooth — always the preferred outcome.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="service-icon-wrap">
+              <i data-lucide="activity"></i>
+            </div>
+            <div class="service-toggle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="service-item" role="listitem" tabindex="0" aria-expanded="false">
+          <span class="service-num">05</span>
+          <div>
+            <h3 class="service-title">Crowns & Bridges</h3>
+            <p class="service-body">Zirconia and E-Max full-contour crowns fabricated in-lab for precise fit and lifelike translucency. Metal-free options exclusively for aesthetic zones.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="service-icon-wrap">
+              <i data-lucide="gem"></i>
+            </div>
+            <div class="service-toggle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="service-item" role="listitem" tabindex="0" aria-expanded="false">
+          <span class="service-num">06</span>
+          <div>
+            <h3 class="service-title">Teeth Whitening</h3>
+            <p class="service-body">In-office light-activated whitening with up to 8 shades in one session. Safe for enamel integrity, with sensitivity management protocols included.</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="service-icon-wrap">
+              <i data-lucide="sun"></i>
+            </div>
+            <div class="service-toggle" aria-hidden="true"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       STATS
+  ════════════════════════════════════════════ -->
+  <section class="py-16 bg-warm-gray" style="background:#F0EDE8;" aria-label="Statistics">
+    <div class="max-ultra px-6 md:px-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-0">
+        <div class="stat-block reveal" style="border-left:none;">
+          <div class="stat-num">500<span class="stat-unit">+</span></div>
+          <p class="stat-desc">Implants Placed</p>
+        </div>
+        <div class="stat-block reveal delay-100">
+          <div class="stat-num">4.7<span class="stat-unit">★</span></div>
+          <p class="stat-desc">Google Rating</p>
+        </div>
+        <div class="stat-block reveal delay-200">
+          <div class="stat-num">100<span class="stat-unit">%</span></div>
+          <p class="stat-desc">Transparent Pricing</p>
+        </div>
+        <div class="stat-block reveal delay-300">
+          <div class="stat-num">10<span class="stat-unit">+</span></div>
+          <p class="stat-desc">Years in Gurugram</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CLINICAL PHILOSOPHY
+  ════════════════════════════════════════════ -->
+  <section id="philosophy" class="py-28 md:py-44" aria-label="Clinical philosophy">
+    <div class="max-ultra px-6 md:px-10">
+      <div class="grid md:grid-cols-12 gap-8">
+
+        <!-- Label column -->
+        <div class="md:col-span-2 flex md:flex-col justify-start items-start gap-4 reveal">
+          <span class="gold-line" aria-hidden="true"></span>
+          <span class="section-label" style="writing-mode:horizontal-tb;">Our Philosophy</span>
+        </div>
+
+        <!-- Main text -->
+        <div class="md:col-span-7 reveal delay-100">
+          <p class="philosophy-quote">
+            Dentistry should never feel like a compromise. We believe in <strong>no surprises</strong> — not in pain, not in cost, not in outcome.
+          </p>
+          <div style="width:3rem; height:1px; background:#B8965A; margin: 2.5rem 0;"></div>
+          <p style="font-size:0.9rem; color:rgba(249,249,249,0.5); line-height:1.9; max-width:34rem; font-weight:300;">
+            Every consultation begins with listening. We map your clinical picture, your aesthetic vision, and your concerns — then we offer options, not just treatment plans. Complete transparency on costs, timelines, and alternatives is not a courtesy; it is our standard.
+          </p>
+        </div>
+
+        <!-- Sidebar values -->
+        <div class="md:col-span-3 flex flex-col gap-6 reveal delay-200">
+          <div class="flex flex-col gap-2 py-5" style="border-top:1px solid rgba(249,249,249,0.1);">
+            <i data-lucide="shield-check" style="width:16px;height:16px;color:#B8965A;"></i>
+            <span style="font-size:0.8rem;color:rgba(249,249,249,0.8);font-weight:500;">Pain-Free Protocols</span>
+            <span style="font-size:0.72rem;color:rgba(249,249,249,0.35);line-height:1.6;">Topical + buffered local anaesthesia for near-zero discomfort.</span>
+          </div>
+          <div class="flex flex-col gap-2 py-5" style="border-top:1px solid rgba(249,249,249,0.1);">
+            <i data-lucide="eye" style="width:16px;height:16px;color:#B8965A;"></i>
+            <span style="font-size:0.8rem;color:rgba(249,249,249,0.8);font-weight:500;">Total Transparency</span>
+            <span style="font-size:0.72rem;color:rgba(249,249,249,0.35);line-height:1.6;">Written treatment plans with itemised costs before any procedure begins.</span>
+          </div>
+          <div class="flex flex-col gap-2 py-5" style="border-top:1px solid rgba(249,249,249,0.1);">
+            <i data-lucide="users" style="width:16px;height:16px;color:#B8965A;"></i>
+            <span style="font-size:0.8rem;color:rgba(249,249,249,0.8);font-weight:500;">Patient-Centred Care</span>
+            <span style="font-size:0.72rem;color:rgba(249,249,249,0.35);line-height:1.6;">Treatment paced to your comfort. No rush. No pressure. Ever.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       BEFORE & AFTER
+  ════════════════════════════════════════════ -->
+  <section id="results" class="py-24 md:py-36 bg-offwhite" aria-label="Before and after results">
+    <div class="max-ultra px-6 md:px-10">
+
+      <div class="grid md:grid-cols-2 gap-12 mb-16">
+        <div>
+          <div class="flex items-center gap-3 mb-6 reveal">
+            <span class="gold-line" aria-hidden="true"></span>
+            <span class="section-label">Clinical Results</span>
+          </div>
+          <h2 class="font-serif reveal delay-100" style="font-size:clamp(2rem,4vw,3rem); font-weight:900; line-height:1.1; letter-spacing:-0.02em;">
+            Before &amp; After.<br/>
+            <span style="color:#B8965A;">No Filter.</span>
+          </h2>
+        </div>
+        <div class="flex items-end reveal delay-200">
+          <p style="font-size:0.875rem; color:rgba(26,26,26,0.55); line-height:1.8; max-width:26rem;">
+            Documented clinical outcomes — photographed under standardised conditions with no post-processing. What you see is what you get.
+          </p>
+        </div>
+      </div>
+
+      <!-- Before/After Grid -->
+      <div class="grid md:grid-cols-3 gap-4">
+
+        <!-- Card 1 -->
+        <div class="ba-card reveal">
+          <div class="ba-card-inner">
+            <div class="ba-side before">
+              <i data-lucide="minus-circle" class="ba-icon" style="width:2rem;height:2rem;"></i>
+              <span class="ba-label">Before</span>
+              <p class="ba-desc">Severe discoloration &amp; crowding</p>
+            </div>
+            <div class="ba-divider"></div>
+            <div class="ba-side after">
+              <i data-lucide="check-circle" class="ba-icon" style="width:2rem;height:2rem;color:rgba(184,150,90,0.4);"></i>
+              <span class="ba-label" style="color:rgba(184,150,90,0.5);">After</span>
+              <p class="ba-desc ba-desc-after">Full smile design — 10 veneers</p>
+            </div>
+          </div>
+          <div class="ba-tag">Smile Design · 3 Visits</div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="ba-card reveal delay-100">
+          <div class="ba-card-inner">
+            <div class="ba-side before">
+              <i data-lucide="minus-circle" class="ba-icon" style="width:2rem;height:2rem;"></i>
+              <span class="ba-label">Before</span>
+              <p class="ba-desc">Missing upper lateral incisor</p>
+            </div>
+            <div class="ba-divider"></div>
+            <div class="ba-side after">
+              <i data-lucide="check-circle" class="ba-icon" style="width:2rem;height:2rem;color:rgba(184,150,90,0.4);"></i>
+              <span class="ba-label" style="color:rgba(184,150,90,0.5);">After</span>
+              <p class="ba-desc ba-desc-after">Titanium implant + zirconia crown</p>
+            </div>
+          </div>
+          <div class="ba-tag">Dental Implant · 8 Weeks</div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="ba-card reveal delay-200">
+          <div class="ba-card-inner">
+            <div class="ba-side before">
+              <i data-lucide="minus-circle" class="ba-icon" style="width:2rem;height:2rem;"></i>
+              <span class="ba-label">Before</span>
+              <p class="ba-desc">Class II malocclusion + gaps</p>
+            </div>
+            <div class="ba-divider"></div>
+            <div class="ba-side after">
+              <i data-lucide="check-circle" class="ba-icon" style="width:2rem;height:2rem;color:rgba(184,150,90,0.4);"></i>
+              <span class="ba-label" style="color:rgba(184,150,90,0.5);">After</span>
+              <p class="ba-desc ba-desc-after">18-month clear aligner treatment</p>
+            </div>
+          </div>
+          <div class="ba-tag">Aligners · 18 Months</div>
+        </div>
+
+      </div>
+
+      <!-- Disclaimer -->
+      <p class="mt-6 reveal" style="font-size:0.65rem; color:rgba(26,26,26,0.3); letter-spacing:0.08em; text-align:center;">
+        Results are patient-specific. Individual outcomes may vary. Photographs are unaltered clinical records.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FAQ
+  ════════════════════════════════════════════ -->
+  <section id="faq" class="py-24 md:py-36" style="background:#F0EDE8;" aria-label="Frequently asked questions">
+    <div class="max-ultra px-6 md:px-10">
+      <div class="grid md:grid-cols-12 gap-12">
+
+        <div class="md:col-span-4 reveal">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="gold-line" aria-hidden="true"></span>
+            <span class="section-label">FAQ</span>
+          </div>
+          <h2 class="font-serif" style="font-size:clamp(1.8rem,3.5vw,2.5rem); font-weight:900; line-height:1.15; letter-spacing:-0.02em;">
+            Questions<br/>Worth Asking.
+          </h2>
+          <p class="mt-6" style="font-size:0.8rem; color:rgba(26,26,26,0.5); line-height:1.8;">
+            Transparency starts before the chair. Here are the questions most patients wish they'd asked earlier.
+          </p>
+          <a href="https://wa.me/917683009014?text=I%20have%20a%20question%20about%20dental%20treatment" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-8" style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#B8965A;font-weight:600;text-decoration:none;">
+            Ask via WhatsApp
+            <i data-lucide="arrow-right" style="width:12px;height:12px;"></i>
+          </a>
+        </div>
+
+        <div class="md:col-span-8 reveal delay-100">
+          <!-- FAQ Items -->
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How long does a dental implant take?
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            </button>
+            <p class="faq-a">
+              The implant fixture is placed in a single appointment (30–60 min). Osseointegration — the bone bonding process — takes 6–12 weeks. The final crown is fitted once integration is confirmed. Total treatment time is typically 3–4 months for single implants.
+            </p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Is the treatment painful?
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            </button>
+            <p class="faq-a">
+              We use a buffered local anaesthesia protocol that dramatically reduces the "sting" of injection. Most patients report feeling pressure, not pain, during the procedure. Post-operative discomfort is managed with standard analgesics and typically resolves within 48 hours.
+            </p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              What does smile design involve?
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            </button>
+            <p class="faq-a">
+              We begin with a digital mock-up — a photorealistic preview of your proposed outcome. You approve the design before any preparation. Depending on your case, treatment may involve veneers, composite bonding, or a combination. The process is collaborative and fully reversible at the planning stage.
+            </p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              How do you handle pricing transparency?
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            </button>
+            <p class="faq-a">
+              Every patient receives a written treatment plan before any work commences. The plan itemises each procedure, its cost, and alternatives. There are no add-on charges or surprise fees. If the clinical picture changes mid-treatment, we discuss it and revise the plan with your consent.
+            </p>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false">
+              Do you accept dental insurance or EMI?
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            </button>
+            <p class="faq-a">
+              We accept most major insurance plans and can assist with claim documentation. EMI options (0% interest for select procedures) are available through partnered financial services. Please speak to our front desk team for specific plan compatibility.
+            </p>
+          </div>
+          <div class="faq-item" style="border-bottom:1px solid rgba(26,26,26,0.1);">
+            <button class="faq-q" aria-expanded="false">
+              How soon can I get an appointment?
+              <i data-lucide="plus" style="width:16px;height:16px;"></i>
+            </button>
+            <p class="faq-a">
+              Consultation slots are typically available within 48 hours. For urgent dental concerns, same-day appointments are often possible — call or message us directly. WhatsApp is the fastest way to reach us.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       LOCATION & CONTACT
+  ════════════════════════════════════════════ -->
+  <section id="location" class="relative overflow-hidden" style="background:#F9F9F9;" aria-label="Location">
+
+    <!-- Map + Info Grid -->
+    <div class="grid md:grid-cols-2" style="min-height:520px;">
+
+      <!-- Info Column -->
+      <div class="py-24 px-6 md:px-10 md:pl-16 flex flex-col justify-center" style="background:#F9F9F9;">
+        <div class="flex items-center gap-3 mb-8 reveal">
+          <span class="gold-line" aria-hidden="true"></span>
+          <span class="section-label">Find Us</span>
+        </div>
+
+        <h2 class="font-serif reveal delay-100" style="font-size:clamp(1.8rem,3vw,2.4rem); font-weight:900; letter-spacing:-0.02em; line-height:1.2;">
+          Visit the Clinic
+        </h2>
+
+        <div class="mt-8 flex flex-col gap-6">
+          <div class="flex items-start gap-4 reveal delay-100">
+            <div style="width:2.5rem;height:2.5rem;border:1px solid rgba(184,150,90,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="map-pin" style="width:14px;height:14px;color:#B8965A;"></i>
+            </div>
+            <div>
+              <p style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(26,26,26,0.4);margin-bottom:0.3rem;">Address</p>
+              <p style="font-size:0.9rem;color:#1A1A1A;line-height:1.6;">Old Railway Road, Jacobpura,<br/>Gurugram, Haryana</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 reveal delay-200">
+            <div style="width:2.5rem;height:2.5rem;border:1px solid rgba(184,150,90,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="phone" style="width:14px;height:14px;color:#B8965A;"></i>
+            </div>
+            <div>
+              <p style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(26,26,26,0.4);margin-bottom:0.3rem;">Phone</p>
+              <a href="tel:+917683009014" style="font-size:0.9rem;color:#1A1A1A;text-decoration:none;font-weight:500;">+91 76830 09014</a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 reveal delay-300">
+            <div style="width:2.5rem;height:2.5rem;border:1px solid rgba(184,150,90,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+              <i data-lucide="clock" style="width:14px;height:14px;color:#B8965A;"></i>
+            </div>
+            <div>
+              <p style="font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(26,26,26,0.4);margin-bottom:0.3rem;">Hours</p>
+              <p style="font-size:0.9rem;color:#1A1A1A;line-height:1.6;">Mon – Sat: 10:00 AM – 8:00 PM<br/>Sunday: By Appointment</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 mt-10 reveal delay-400">
+          <a href="https://wa.me/917683009014?text=I'd%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener" class="btn-primary">
+            Book via WhatsApp
+            <i data-lucide="message-circle" style="width:14px;height:14px;"></i>
+          </a>
+          <a href="https://maps.google.com/?q=Shri+Banke+Bihari+Dental+Care+Jacobpura+Gurugram" target="_blank" rel="noopener" class="btn-outline">
+            Open in Maps
+            <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Map embed Column -->
+      <div style="position:relative; min-height:400px;">
+        <iframe
+          title="Clinic Location Map"
+          src="https://maps.google.com/maps?q=Jacobpura,Gurugram,Haryana&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="100%"
+          style="border:0; display:block; filter:grayscale(0.3) contrast(1.05);"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        <!-- Gold corner accent -->
+        <div style="position:absolute;top:0;left:0;width:3px;height:4rem;background:#B8965A;z-index:1;"></div>
+        <div style="position:absolute;top:0;left:0;width:4rem;height:3px;background:#B8965A;z-index:1;"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CTA BANNER
+  ════════════════════════════════════════════ -->
+  <section class="py-24" style="background:#1A1A1A;" aria-label="Call to action">
+    <div class="max-ultra px-6 md:px-10 text-center">
+      <div class="reveal">
+        <span class="section-label" style="color:rgba(249,249,249,0.35);">Take the First Step</span>
+        <h2 class="font-serif mt-4 mb-6" style="font-size:clamp(2rem,5vw,3.5rem); font-weight:900; color:#F9F9F9; letter-spacing:-0.02em; line-height:1.1;">
+          Your consultation.<br/>
+          <em style="color:#B8965A;">No obligation.</em>
+        </h2>
+        <p style="font-size:0.875rem; color:rgba(249,249,249,0.45); line-height:1.8; max-width:28rem; margin:0 auto 2.5rem;">
+          Walk in, or reach out via WhatsApp. We'll answer your questions, map your treatment options, and give you a written plan — before you commit to anything.
+        </p>
+        <a href="https://wa.me/917683009014?text=I'd%20like%20to%20secure%20a%20consultation" target="_blank" rel="noopener" class="btn-primary" style="font-size:0.75rem;">
+          Secure Your Consultation
+          <i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════ -->
+  <footer style="background:#111111; padding:3rem 0 2rem;">
+    <div class="max-ultra px-6 md:px-10">
+      <div class="grid md:grid-cols-3 gap-8 pb-8" style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <!-- Brand -->
+        <div>
+          <div class="flex flex-col leading-none mb-4">
+            <span class="font-serif font-bold text-offwhite" style="font-size:1.1rem;">Shri Banke Bihari</span>
+            <span style="font-size:0.55rem; letter-spacing:0.22em; text-transform:uppercase; color:#B8965A; font-weight:500; margin-top:0.25rem;">Dental Care & Implant Centre</span>
+          </div>
+          <p style="font-size:0.75rem; color:rgba(249,249,249,0.3); line-height:1.7;">Advanced Dental &amp; Implant Care in Gurugram. Clinical excellence. Transparent pricing. Zero compromise.</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <p style="font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(249,249,249,0.25); margin-bottom:1rem;">Navigation</p>
+          <div class="flex flex-col gap-2">
+            <a href="#services"   class="footer-link">Services</a>
+            <a href="#philosophy" class="footer-link">Philosophy</a>
+            <a href="#results"    class="footer-link">Results</a>
+            <a href="#faq"        class="footer-link">FAQ</a>
+            <a href="#location"   class="footer-link">Location</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <p style="font-size:0.6rem; letter-spacing:0.22em; text-transform:uppercase; color:rgba(249,249,249,0.25); margin-bottom:1rem;">Contact</p>
+          <div class="flex flex-col gap-3">
+            <a href="tel:+917683009014" class="footer-link flex items-center gap-2">
+              <i data-lucide="phone" style="width:12px;height:12px;color:#B8965A;"></i>
+              +91 76830 09014
+            </a>
+            <a href="https://wa.me/917683009014" target="_blank" rel="noopener" class="footer-link flex items-center gap-2">
+              <i data-lucide="message-circle" style="width:12px;height:12px;color:#B8965A;"></i>
+              WhatsApp Us
+            </a>
+            <p class="footer-link flex items-start gap-2" style="cursor:default;">
+              <i data-lucide="map-pin" style="width:12px;height:12px;color:#B8965A;flex-shrink:0;margin-top:1px;"></i>
+              Old Railway Road, Jacobpura, Gurugram
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-6">
+        <p style="font-size:0.6rem; letter-spacing:0.1em; color:rgba(249,249,249,0.2);">
+          © 2025 Shri Banke Bihari Dental Care & Implant Centre. All rights reserved.
+        </p>
+        <p style="font-size:0.6rem; letter-spacing:0.1em; color:rgba(249,249,249,0.15);">
+          Designed for clinical excellence.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════
+       FLOATING WHATSAPP
+  ════════════════════════════════════════════ -->
+  <a id="wa-float"
+     href="https://wa.me/917683009014?text=Hello%2C%20I'd%20like%20to%20know%20more%20about%20your%20dental%20services."
+     target="_blank" rel="noopener"
+     aria-label="Chat on WhatsApp">
+    <!-- WhatsApp SVG icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ═══════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════ -->
+  <script>
+    // ─── Init Lucide Icons ───
+    lucide.createIcons();
+
+    // ─── GSAP ScrollTrigger Registration ───
+    gsap.registerPlugin(ScrollTrigger);
+
+    // ─── Nav scroll behaviour ───
+    const nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // ─── Mobile Menu ───
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuBars   = document.querySelectorAll('.menu-bar');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      mobileMenu.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      // Animate bars to X
+      menuBars[0].style.transform = 'rotate(45deg) translate(4px, 5px)';
+      menuBars[1].style.opacity = '0';
+      menuBars[2].style.transform = 'rotate(-45deg) translate(4px, -5px)';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      mobileMenu.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      menuBars[0].style.transform = '';
+      menuBars[1].style.opacity = '';
+      menuBars[2].style.transform = '';
+    }
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+
+    // ─── Intersection Observer: Reveal on Scroll ───
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ─── Service Items: accordion ───
+    const serviceItems = document.querySelectorAll('.service-item');
+    serviceItems.forEach(item => {
+      function toggle() {
+        const isOpen = item.classList.contains('open');
+        // Close all
+        serviceItems.forEach(i => {
+          i.classList.remove('open');
+          i.setAttribute('aria-expanded', 'false');
+        });
+        // Open if was closed
+        if (!isOpen) {
+          item.classList.add('open');
+          item.setAttribute('aria-expanded', 'true');
+        }
+      }
+      item.addEventListener('click', toggle);
+      item.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+    // ─── FAQ accordion ───
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const btn = item.querySelector('.faq-q');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('open');
+        faqItems.forEach(i => {
+          i.classList.remove('open');
+          i.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    // ─── GSAP Hero entrance ───
+    gsap.from('.hero-headline', {
+      opacity: 0, y: 40, duration: 1.2, ease: 'power3.out', delay: 0.3
+    });
+    gsap.from('.hero-bg-num', {
+      opacity: 0, x: 60, duration: 1.5, ease: 'power3.out', delay: 0.1
+    });
+
+    // ─── GSAP parallax on hero bg number ───
+    gsap.to('.hero-bg-num', {
+      y: -80,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1.5
+      }
+    });
+
+    // ─── Smooth scroll for anchor links ───
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ─── GSAP stat counters ───
+    document.querySelectorAll('.stat-num').forEach(el => {
+      const text = el.textContent;
+      const match = text.match(/(\d+\.?\d*)(.*)/);
+      if (!match) return;
+      const end = parseFloat(match[1]);
+      const suffix = match[2];
+      const isStat = el.closest('.stat-block');
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 80%',
+        once: true,
+        onEnter: () => {
+          gsap.fromTo(
+            { val: 0 },
+            { val: end, duration: 1.8, ease: 'power2.out',
+              onUpdate: function() {
+                el.innerHTML = (this.targets()[0].val % 1 === 0
+                  ? Math.round(this.targets()[0].val)
+                  : this.targets()[0].val.toFixed(1)
+                ) + suffix;
+                // Re-apply colour to unit span
+                el.innerHTML = el.innerHTML.replace(/([+%★])/, '<span class="stat-unit">$1</span>');
+              }
+            }
+          );
+        }
+      });
+    });
+  </script>
+</body>
+</html>
